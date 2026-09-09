@@ -1,0 +1,1201 @@
+/* =========================================================
+   DOOR INTRO
+========================================================= */
+
+.door-intro-overlay {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  background: #120605;
+
+  z-index: 99999;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  perspective: 1600px;
+
+  perspective-origin: center center;
+
+  transform-style: preserve-3d;
+
+  user-select: none;
+}
+
+
+/* =========================================================
+   DARK SPACE BEHIND DOOR
+========================================================= */
+
+.door-inside {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #6f2a18 0%,
+      #3a130d 28%,
+      #180706 65%,
+      #0b0302 100%
+    );
+
+  z-index: 0;
+
+  transform: translateZ(-80px);
+}
+
+
+/* =========================================================
+   DOOR PANEL
+========================================================= */
+
+.door-panel {
+  position: absolute;
+
+  top: 0;
+
+  width: 50%;
+  height: 100%;
+
+  overflow: hidden;
+
+  z-index: 5;
+
+  transform-style: preserve-3d;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
+
+  will-change: transform;
+
+  transition:
+    transform 1.2s
+    cubic-bezier(
+      0.22,
+      0.61,
+      0.36,
+      1
+    );
+}
+
+
+/* =========================================================
+   LEFT DOOR
+========================================================= */
+
+.door-panel-left {
+  left: 0;
+
+  transform-origin: left center;
+
+  transform:
+    translateZ(0)
+    rotateY(0deg);
+}
+
+
+/* =========================================================
+   RIGHT DOOR
+========================================================= */
+
+.door-panel-right {
+  right: 0;
+
+  transform-origin: right center;
+
+  transform:
+    translateZ(0)
+    rotateY(0deg);
+}
+
+
+/* =========================================================
+   DOOR IMAGE
+========================================================= */
+
+.door-image {
+  position: absolute;
+
+  top: 0;
+
+  width: 200%;
+  height: 100%;
+
+  max-width: none;
+
+  display: block;
+
+  object-fit: cover;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================================================
+   LEFT IMAGE
+========================================================= */
+
+.door-image-left {
+  left: 0;
+}
+
+
+/* =========================================================
+   RIGHT IMAGE
+========================================================= */
+
+.door-image-right {
+  right: 0;
+}
+
+
+/* =========================================================
+   DOOR PUSH OPEN
+   Actual inward swinging effect
+========================================================= */
+
+.door-opening .door-panel-left {
+  transform:
+    perspective(1600px)
+    translateZ(-45px)
+    rotateY(-78deg);
+}
+
+
+.door-opening .door-panel-right {
+  transform:
+    perspective(1600px)
+    translateZ(-45px)
+    rotateY(78deg);
+}
+
+
+/* =========================================================
+   EXTRA LIGHT FROM INSIDE
+========================================================= */
+
+.door-opening::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 215, 160, 0.25),
+      transparent 38%
+    );
+
+  opacity: 0;
+
+  animation:
+    doorInsideLight 1.15s
+    ease-out forwards;
+}
+
+
+@keyframes doorInsideLight {
+
+  0% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.2;
+  }
+
+  75% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+  }
+
+}
+
+
+/* =========================================================
+   DOOR FINISH
+========================================================= */
+
+.door-intro-overlay.door-finished {
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.8s ease,
+    visibility 0s linear 0.8s;
+}
+
+.first-card-section-one {
+  width: 100%;
+
+  /* min-height: 100vh; */
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding:
+    10px 10px 30px 10px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgb(109 21 33),
+      rgba(255, 231, 204, 0.6)
+    ),
+    url("/images/ceremony-kalasham.jpg");
+
+  background-size: cover;
+
+  background-position: top center;
+
+  background-repeat: no-repeat;
+}
+
+.first-card-section-two {
+  width: 100%;
+
+  /* min-height: 100vh; */
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  /* padding:
+    0px; */
+    margin: auto;
+
+  position: relative;
+
+  overflow: hidden;
+    background: linear-gradient(rgb(109 21 33), rgba(255, 231, 204, 0.6));
+
+  background-size: cover;
+
+  background-position: top center;
+
+  background-repeat: no-repeat;
+}
+.first-card-section-three {
+  width: 100%;
+
+  /* min-height: 100vh; */
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  /* padding:
+    0px; */
+    margin: auto;
+
+  position: relative;
+
+  overflow: hidden;
+    background: linear-gradient(rgb(109 21 33), rgb(109 21 33));
+
+  background-size: cover;
+
+  background-position: top center;
+
+  background-repeat: no-repeat;
+}
+/* =========================================================
+   MAIN INVITATION SECTION
+========================================================= */
+
+.first-card-section {
+  width: 100%;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding:
+    100px 30px 80px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(70, 10, 18, 0.4),
+      rgba(255, 231, 204, 0.6)
+    ),
+    url("/images/ceremony-fire-hands.jpg");
+
+  background-size: cover;
+
+  background-position: top center;
+
+  background-repeat: no-repeat;
+}
+
+
+/* =========================================================
+   CARD OVERLAY
+========================================================= */
+
+.first-card-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 230, 190, 0.15),
+      transparent 65%
+    );
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   ANT DESIGN CARD
+========================================================= */
+
+.first-card.ant-card {
+  width: min(780px, 100%);
+
+  min-height: 600px;
+
+  position: relative;
+
+  z-index: 2;
+
+  background:
+    rgb(239 228 228 / 42%);
+
+  backdrop-filter: blur(8px);
+
+  border:
+    1px solid #d4af37;
+
+  border-radius: 32px;
+
+  box-shadow:
+    0 30px 80px
+    rgba(77, 24, 18, 0.25),
+
+    0 10px 30px
+    rgba(77, 24, 18, 0.1);
+
+  overflow: hidden;
+
+  /* Initial hidden state */
+
+  opacity: 0;
+
+  transform:
+    translateY(70px)
+    scale(0.88);
+
+  pointer-events: none;
+
+  transition:
+    opacity 1.1s ease,
+
+    transform 1.2s
+    cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    );
+}
+
+
+/* =========================================================
+   INVITATION REVEAL
+========================================================= */
+
+.first-card.ant-card.invitation-visible {
+  opacity: 1;
+
+  transform:
+    translateY(0)
+    scale(1);
+
+  pointer-events: auto;
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+.first-card .ant-card-body {
+  width: 100%;
+
+  height: 100%;
+
+  min-height: 600px;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   INNER BORDER
+========================================================= */
+
+.first-card .ant-card-body::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 12px;
+
+  border:
+    1px solid
+    rgba(212, 175, 55, 0.6);
+
+  border-radius: 24px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CENTER GLOW
+========================================================= */
+
+.first-card .ant-card-body::after {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+
+  height: 500px;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 223, 186, 0.4) 0%,
+      rgba(255, 223, 186, 0.15) 50%,
+      transparent 75%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.first-card-content {
+  width: 100%;
+
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding:
+    60px 55px;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.card-brand-header {
+  margin-bottom: 12px;
+}
+
+
+.card-brand-name {
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 14px;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+
+  color: #b87333;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   CORNER FLOURISH
+========================================================= */
+
+.first-card-flourish {
+  position: absolute;
+
+  width: 72px;
+  height: 72px;
+
+  fill: none;
+
+  stroke: #d4af37;
+
+  stroke-width: 1.2;
+
+  opacity: 0.8;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+
+.first-card-flourish-tl {
+  top: 14px;
+  left: 14px;
+}
+
+
+.first-card-flourish-tr {
+  top: 14px;
+  right: 14px;
+
+  transform:
+    rotate(90deg);
+}
+
+
+.first-card-flourish-bl {
+  bottom: 14px;
+  left: 14px;
+
+  transform:
+    rotate(-90deg);
+}
+
+
+.first-card-flourish-br {
+  bottom: 14px;
+  right: 14px;
+
+  transform:
+    rotate(180deg);
+}
+
+
+/* =========================================================
+   WEDDING EMBLEM
+========================================================= */
+
+.first-card-emblem {
+  width: 44px;
+
+  height: 44px;
+
+  margin-bottom: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.first-card-emblem svg {
+  width: 42px;
+
+  height: 42px;
+
+  fill: none;
+
+  stroke: #8b0000;
+
+  stroke-width: 5.5;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.first-card-eyebrow {
+  margin:
+    0 0 12px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 18px;
+
+  font-style: italic;
+
+  font-weight: 500;
+
+  color: #a34c3f;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.first-card-title {
+  margin: 0;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(
+      38px,
+      5.5vw,
+      58px
+    );
+
+  line-height: 1;
+
+  font-weight: 600;
+
+  letter-spacing: -0.5px;
+
+  color: #5c1219;
+}
+
+
+/* =========================================================
+   NAMES
+========================================================= */
+
+.first-card-names {
+  margin-top: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 20px;
+}
+
+
+.first-card-name {
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(
+      38px,
+      5.5vw,
+      54px
+    );
+
+  line-height: 1;
+
+  font-weight: 600;
+
+  color: #5c1219;
+}
+
+
+.first-card-amp {
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 38px;
+
+  font-weight: 400;
+
+  font-style: italic;
+
+  color: #c47633;
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.first-card-divider {
+  width: 180px;
+
+  height: 20px;
+
+  margin:
+    28px 0 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+}
+
+
+.first-card-divider-line {
+  flex: 1;
+
+  height: 1px;
+
+  background: #d4af37;
+}
+
+
+.first-card-divider-diamond {
+  width: 6px;
+
+  height: 6px;
+
+  background: #d4af37;
+
+  transform:
+    rotate(45deg);
+}
+
+
+/* =========================================================
+   INFO ROW
+========================================================= */
+
+.first-card-info-row {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin: 8px 0;
+
+  width: 100%;
+
+  text-align: left;
+}
+
+
+.first-card-info-icon {
+  color: #b5493d;
+
+  font-size: 16px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-top: 3px;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.first-card-date {
+  display: inline-block;
+
+  margin: 0;
+
+  font-family:
+    "EB Garamond",
+    serif;
+
+  font-size: 17px;
+
+  font-weight: 500;
+
+  color: #422925;
+
+  letter-spacing: 0.3px;
+
+  line-height: 1.2;
+
+  text-align: center;
+}
+
+
+.first-card-dot {
+  margin:
+    0 6px;
+
+  color: #b5493d;
+
+  font-weight: bold;
+}
+
+
+/* =========================================================
+   VENUE
+========================================================= */
+
+.first-card-venue {
+  display: inline-block;
+
+  margin: 0;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 17px;
+
+  font-style: italic;
+
+  font-weight: 500;
+
+  color: #b5493d;
+
+  text-align: center;
+
+  line-height: 1.2;
+}
+
+
+.first-card-location {
+  margin-bottom: 26px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.first-card-button.ant-btn {
+  min-width: 190px;
+
+  height: 48px;
+
+  padding:
+    0 28px;
+
+  border:
+    1px solid #732620;
+
+  border-radius: 30px;
+
+  background: transparent;
+
+  color: #732620;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+
+  box-shadow: none;
+
+  transition:
+    all 0.3s ease;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.first-card-button.ant-btn:hover,
+.first-card-button.ant-btn:focus {
+  background:
+    #732620 !important;
+
+  border-color:
+    #732620 !important;
+
+  color:
+    #fff9f0 !important;
+
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 10px 25px
+    rgba(115, 38, 32, 0.3);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .door-intro-overlay {
+    perspective: 1100px;
+  }
+
+
+  .door-panel {
+    transition:
+      transform 1.15s
+      cubic-bezier(
+        0.22,
+        0.61,
+        0.36,
+        1
+      );
+  }
+
+
+  .door-opening .door-panel-left {
+    transform:
+      perspective(1100px)
+      translateZ(-35px)
+      rotateY(-72deg);
+  }
+
+
+  .door-opening .door-panel-right {
+    transform:
+      perspective(1100px)
+      translateZ(-35px)
+      rotateY(72deg);
+  }
+
+
+  .first-card-section {
+    padding:
+      90px 20px 60px;
+  }
+
+
+  .first-card.ant-card {
+    min-height: 550px;
+
+    border-radius: 26px;
+  }
+
+
+  .first-card .ant-card-body {
+    min-height: 550px;
+  }
+
+
+  .first-card-content {
+    padding:
+      50px 30px;
+  }
+
+
+  .first-card-names {
+    gap: 15px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+  .door-intro-overlay {
+    perspective: 850px;
+  }
+
+
+  .door-panel {
+    transition:
+      transform 1.1s
+      cubic-bezier(
+        0.22,
+        0.61,
+        0.36,
+        1
+      );
+  }
+
+
+  .door-opening .door-panel-left {
+    transform:
+      perspective(850px)
+      translateZ(-25px)
+      rotateY(-68deg);
+  }
+
+
+  .door-opening .door-panel-right {
+    transform:
+      perspective(850px)
+      translateZ(-25px)
+      rotateY(68deg);
+  }
+
+
+  .first-card-section {
+    min-height: 100svh;
+
+    padding:
+      75px 12px 45px;
+  }
+
+
+  .first-card.ant-card {
+    min-height: 500px;
+
+    border-radius: 22px;
+  }
+
+
+  .first-card .ant-card-body {
+    min-height: 500px;
+  }
+
+
+  .first-card-content {
+    padding:
+      40px 18px;
+  }
+
+
+  .first-card-flourish {
+    width: 50px;
+
+    height: 50px;
+  }
+
+
+  .first-card-eyebrow {
+    font-size: 15px;
+
+    margin-bottom: 10px;
+  }
+
+
+  .first-card-title {
+    font-size: 36px;
+  }
+
+
+  .first-card-names {
+    margin-top: 25px;
+
+    flex-direction: column;
+
+    gap: 4px;
+  }
+
+
+  .first-card-name {
+    font-size: 38px;
+  }
+
+
+  .first-card-amp {
+    font-size: 26px;
+  }
+
+
+  .first-card-divider {
+    margin:
+      20px 0 16px;
+  }
+
+
+  .first-card-date {
+    font-size: 15px;
+  }
+
+
+  .first-card-venue {
+    font-size: 15px;
+  }
+
+
+  .first-card-location {
+    margin-bottom: 22px;
+  }
+
+
+  .first-card-button.ant-btn {
+    min-width: 170px;
+
+    height: 44px;
+
+    font-size: 16px;
+  }
+
+}
